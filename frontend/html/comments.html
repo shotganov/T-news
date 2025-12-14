@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T-News</title>
+  <link rel="stylesheet" href="../css/comments.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+
+      <div class="logo">
+        <div class="logo-icon"><img src="../img/icon.svg" alt=""></div>
+        <input type="text" placeholder="Поиск по T-News" class="search-input">
+      </div>
+
+      <div class="user-menu">
+        <div class="logout">
+          <button class="logout-button">
+            <p>Выйти</p> 
+            <img src="../img/arrow-in-right.svg" alt="logout icon">
+          </button>
+        </div>
+        <div class="profile">
+          <a href="profile.html" class="profile-link">
+            <img src="../img/profile.svg" alt="profile icon">
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <article class="card">
+      <div class="author">
+        <img class="logo-author" src="../img/seneka.png" alt="icon seneka">
+        <p class="authon-name">Луций Анней Сенека</p>
+      </div>
+      <p class="text">
+       Человек, которого застеклённые окна защищали от малейшего дуновения, на чьих ногах постоянно менялись мягкие согревающие повязки, у кого в столовой под полом и в стенах всегда работало отопление, подвергается смертельной опасности, даже если его коснётся самый лёгкий ветерок.
+      </p>
+      <div class="actions">
+        <button class="likes">
+          <img src="../img/heart.svg" alt="heart icon">
+          <p class="count_likes">21</p>
+        </button>
+
+        <button class="comments">Комментарии 1</button>
+      </div>
+    </article>
+
+    
+    <div class="under-post">
+
+      <div class="comments-list">
+        <div class="comment">
+          <div class="author">
+            <img class="logo-author" src="../img/seneka.png" alt="icon seneka">
+            <p class="authon-name">Калигула</p>
+          </div>
+          <div class="comment-text">
+            <p class="text">Школярство чистой воды</p>
+            <button class="delete-post" ><img src="../img/delete.svg" alt=""></button>
+          </div>
+        </div>
+      </div>
+      
+
+      <div class="add-comments">
+       
+        <textarea class="comment-input" name="" id="" placeholder="Введите свой комментарий"></textarea>
+       
+        
+        <div class="comment-send">
+          <button>Отправить</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+
+.card {
+  display: flex;
+  flex-direction: column;
+  row-gap: 24px;
+  margin-top: 65px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  padding: 20px 24px;
+  width: 100%;
+}
+
+.card:last-child {
+  margin-bottom: 19px;
+}
+
+.author {
+  display: flex;
+  column-gap: 10px;
+  align-items: center;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.authon-name {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.logo-author {
+  width: 24px;
+}
+
+.text {
+  line-height: 24px;
+  font-size: 15px;
+  color: #000000;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.likes, .comments {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.likes {
+  column-gap: 3px;
+  padding-left: 12px;
+  padding-right: 10px;
+  height: 44px;
+  background-color: #FFDD2D;
+  color: #333333;
+}
+
+.comments {
+  padding: 12px 16px;
+  background-color: #244A7F0F;
+  color: #126DF7;
+}
+
+.count_likes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px 2px 6px;
+}
+
+.hide {
+  display: none;
+}

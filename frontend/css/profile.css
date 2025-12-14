@@ -1,0 +1,140 @@
+@import url("reset.css");
+@import url("header.css");
+@import url("posts.css");
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f8f9fc;
+}
+
+.content {
+  max-width: 824px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-profile {
+  margin-top: 44px;
+  display: flex;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  row-gap: 14px;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 40px;
+}
+
+.user-block {
+  display: flex;
+  column-gap: 10px;
+  align-items: center;
+}
+
+.user-img {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 22px;
+  width: 128px;
+  margin-right: 24px;
+  justify-content: space-between;
+}
+
+.user-logo-btn {
+  display: flex;
+  padding: 4px 2px;
+  justify-content: center;
+
+  background-color: #428BF9;
+  min-height: 32px;
+  line-height: 16px;
+  font-size: 13px;
+  width: 115px;
+  color: #FFFFFF;
+
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.user-logo img{
+  width: 128px;
+  height: 128px;
+  padding: 2px;
+  background-color: #FFF;
+  border-radius: 100%;
+  border: 3px solid #AFF218;
+}
+
+.user-description {
+  display: flex;
+  align-items: center;
+  margin-right: 21px;
+}
+
+.user-description p {
+  width: 525px;
+  font-size: 15px;
+  letter-spacing: 0px;
+}
+
+.user-description button {
+  width: 16px;
+  height: 16px;
+}
+
+.subscription {
+  width: 100px;
+  padding: 4px 8px;
+  color: #126DF7;
+  font-size: 13px;
+  line-height: 16px;
+  min-height: 32px;
+  border-radius: 12px;
+  border: 1px solid #0010241F;
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  row-gap: 21px;
+  margin-top: 74px;
+}
+
+.post-input {
+  background-color: #00102408;
+  min-width: 824px;
+  min-height: 136px;
+  font-size: 15px;
+  line-height: 24px;
+  padding: 20px 17px;
+  color: #9299A2;
+  border-radius: 12px;
+  resize: none;
+}
+
+.post-send {
+  margin-left: auto;
+  min-height: 32px;
+  width: 100px;
+  border-radius: 8px;
+  background-color: #FFDD2D;
+  padding: 4px 8px;
+  font-size: 13px;
+  color: #333333;
+  line-height: 16px;
+}
+
+textarea:focus {
+  outline: none;
+  color: #000;
+}
