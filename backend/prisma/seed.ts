@@ -92,8 +92,6 @@ async function main() {
     },
   });
 
-  const posts = [post1, post2, post3, post4, post5, post6];
-
   await prisma.like.create({ data: { userId: user2.id, postId: post1.id } });
   await prisma.like.create({ data: { userId: user3.id, postId: post1.id } });
   await prisma.like.create({ data: { userId: user4.id, postId: post1.id } });
