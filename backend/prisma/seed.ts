@@ -48,8 +48,6 @@ async function main() {
     },
   });
 
-  const users = [user1, user2, user3, user4];
-
   const post1 = await prisma.post.create({
     data: {
       userId: user1.id,
