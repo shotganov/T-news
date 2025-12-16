@@ -1,5 +1,5 @@
 @import url("reset.css");
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 body {
   font-family: "Inter", sans-serif;
@@ -8,10 +8,10 @@ body {
 
 .header {
   width: 100%;
-  background-color: #F6F7F8;
+  background-color: #f6f7f8;
 }
 
-.header-container{
+.header-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -20,7 +20,7 @@ body {
   padding: 14px 0;
   margin: 0 auto;
   max-width: 824px;
-  border-bottom: 1px solid #dddada; 
+  border-bottom: 1px solid #dddada;
 }
 
 .logo {
@@ -58,8 +58,10 @@ h1 {
   color: #000;
 }
 
-.input-login, .input-password, .input-repeat-password {
-  background-color: #244A7F0F;
+.input-login,
+.input-password,
+.input-repeat-password {
+  background-color: #244a7f0f;
   width: 366px;
   height: 56px;
   border-radius: 12px;
@@ -75,7 +77,8 @@ h1 {
   justify-content: space-between;
 }
 
-.btn-register, .btn-login{
+.btn-register,
+.btn-login {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -86,25 +89,25 @@ h1 {
 }
 
 .btn-register {
-  color: #126DF7;
+  color: #126df7;
   padding: 12px 16px;
-  background-color: #244A7F0F;
+  background-color: #244a7f0f;
 }
 
 .btn-login {
   color: #333333;
-  background-color: #FFDD2D;
+  background-color: #ffdd2d;
   padding: 12px 67px;
 }
 
 .gray {
-  color: #126DF7;
-  background-color: #244A7F0F;
+  color: #126df7;
+  background-color: #244a7f0f;
   padding: 12px 67px;
 }
 
 .yellow {
   color: #333333;
   padding: 12px 16px;
-  background-color: #FFDD2D;
+  background-color: #ffdd2d;
 }

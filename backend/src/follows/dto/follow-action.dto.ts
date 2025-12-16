@@ -1,3 +1,3 @@
-export class FollowActionDto {
-  followerId: number; // кто подписывается
+export class FollowDto {
+  followingId: number; // кто подписывается
 }

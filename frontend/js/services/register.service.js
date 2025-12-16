@@ -1,44 +1,27 @@
-class RegisterService {
-  constructor() {
-    this.baseUrl = 'http://localhost:3000/api'; 
-  }
+import { apiClient } from './api-client.js';
 
+class RegisterService {
   async register(username, password) {
-    console.log(username, password);
     try {
-      const response = await fetch(`${this.baseUrl}/users`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ 
-          "username" : username,
-          "password": password
-        })
+      const data = await apiClient.post('/users', {
+        username: username,
+        password: password,
       });
 
-      if (!response.ok) {
-        throw new Error('Ошибка регистрации');
-      }
-
-      const data = await response.json();
-      
-      console.log(data);
       if (data.userId) {
-        localStorage.setItem('userId', JSON.stringify(data.userId));
+        localStorage.setItem("userId", JSON.stringify(data.userId));
       }
 
       return data;
     } catch (error) {
-      console.error('Register error:', error);
+      console.error("Register error:", error);
       throw error;
     }
   }
 
   isAuthenticated() {
-    return !!localStorage.getItem('userId');
+    return !!localStorage.getItem("userId");
   }
-
 }
 
 export const registerService = new RegisterService();

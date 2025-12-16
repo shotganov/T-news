@@ -1,94 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>T-News</title>
-  <link rel="stylesheet" href="../css/profile.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header class="header">
-    <div class="header-container">
-      <div class="logo">
-        <div class="logo-icon"><img src="../img/icon.svg" alt=""></div>
-        <input type="text" placeholder="Поиск по T-News" class="search-input">
-      </div>
-      <div class="user-menu">
-        <div class="logout">
-          <button class="logout-button">
-            <p>Выйти</p> 
-            <img src="../img/arrow-in-right.svg" alt="logout icon">
-          </button>
-        </div>
-        <div class="profile">
-          <a href="profile.html" class="profile-link">
-            <img src="../img/profile.svg" alt="profile icon">
-          </a>
-        </div>
-      </div>
-  </header>
-
-  <main class="content">
-
-    <div class="user-profile">
-
-      <div class="user-img">
-        <div class="user-logo">
-          <img id="profileImage" src="../img/seneka_new.png" alt="">
-        </div>
-        <div class="user-logo-btn">
-          <input type="file" id="fileInput" accept="image/*" style="display: none;">
-          <button class="change-img">Изменить фото</button>
-        </div>
-      </div>
-
-      <div class="user-info">
-        <div class="user-block">
-          <div class="name">Луций Анней Сенека</div>
-          <button class="edit-name">
-             <img src="../img/edit.svg" alt="">
-          </button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T-News</title>
+    <link rel="stylesheet" href="../css/profile.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <div class="logo-icon">
+            <a href="main.html"><img src="../img/icon.svg" alt="" /></a>
+          </div>
+          <input
+            type="text"
+            placeholder="Поиск по T-News"
+            class="search-input"
+          />
         </div>
 
-        <div class="user-description">
-          <p class="user-description-text">Обо мне: римский философ-стоик, поэт и государственный деятель. Воспитатель Нерона и один из крупнейших представителей стоицизма. Сын Луция (Марка) Аннея Сенеки Старшего (выдающегося ритора и историка) и Гельвии, младший брат Юния Галлиона. Автор «Нравственных писем к Луцилию», ряда философских трактатов и трагедий</p>
-          <button class="edit-description">
-            <img src="../img/edit_small.svg" alt="">
-          </button>
+        <div class="links">
+          <div class="register">
+            <a href="register.html" class="register-link">
+              <p>Зарегистрироваться</p>
+              <img src="../img/arrow-in-right.svg" alt="register icon" />
+            </a>
+          </div>
+          <div class="login">
+            <a href="login.html" class="register-link">
+              <p>Войти</p>
+              <img src="../img/arrow-in-right.svg" alt="register icon" />
+            </a>
+          </div>
+        </div>
+
+        <div class="user-menu">
+          <div class="logout">
+            <button class="logout-button">
+              <p>Выйти</p>
+              <img src="../img/arrow-in-right.svg" alt="logout icon" />
+            </button>
+          </div>
+          <div class="profile">
+            <a href="profile.html" class="profile-link">
+              <img src="../img/profile.svg" alt="profile icon" />
+            </a>
+          </div>
         </div>
       </div>
-      <div class="">
-        <button class="subscription">Подписаться</button>
-      </div>
-    </div>
+    </header>
 
-    <div class="post">
-        <textarea class="post-input" name="" id="" placeholder="Введите свой пост"></textarea>
-        <button class = "post-send">Отправить</button>
-    </div>
+    <main class="content">
+      <div class="user-profile">
+        <div class="user-img">
+          <div class="user-logo">
+            <img id="profileImage" src="" alt="" />
+          </div>
+          <div class="user-logo-btn">
+            <input
+              type="file"
+              id="fileInput"
+              accept="image/*"
+              style="display: none"
+            />
+            <button class="change-img">Изменить фото</button>
+          </div>
+        </div>
 
-    <article class="card">
-      <div class="author">
-        <img class="logo-author" src="../img/seneka.png" alt="icon seneka">
-        <p class="authon-name">Луций Анней Сенека</p>
-      </div>
-      <p class="text">
-        Говорят, что Гай Цезарь отличался помимо прочих немалочисленных своих пороков каким-то удивительным сладострастием в оскорблениях; ему непременно нужно было на всякого повесить какой-нибудь обидный ярлык, при том что сам он представлял собой благодатнейший материал для насмешек: омерзительная бледность, выдающая безумие; дикий взгляд глубоко спрятанных под старческим лбом глаз; неправильной формы безобразная лысая голова с торчащими там и сям жалкими волосёнками; прибавь к этому шею, заросшую толстенной щетиной, тонюсенькие ножки и чудовищно громадные ступни. <br>
-        При этом тот же Гай принимал за оскорбление любой пустяк, как это чаще всего и бывает: чем больше человек склонен обижать других, тем хуже он сам переносит обиды… 
-      </p>
-      <div class="actions">
-        <button class="likes">
-          <img src="../img/heart.svg" alt="heart icon">
-          <p class="count_likes">9</p>
-        </button>
+        <div class="user-info">
+          <div class="user-block">
+            <div class="name"></div>
+            <button class="edit-name">
+              <img src="../img/edit.svg" alt="" />
+            </button>
+          </div>
 
-        <a href="comments.html" class="comments">Комментарии 5</a>
+          <div class="user-description">
+            <p class="user-description-text"></p>
+            <button class="edit-description">
+              <img src="../img/edit_small.svg" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <div class="">
+          <button class="subscription">Подписаться</button>
         </div>
       </div>
-    </article>
-  </main>
 
-  <script type="module" src="../js/pages/profile.js"></script>
-</body>
+      <div class="form-post">
+        <textarea
+          class="post-input"
+          name=""
+          id=""
+          placeholder="Введите свой пост"
+        ></textarea>
+        <button class="post-send">Отправить</button>
+      </div>
+
+      <div class="list-posts"></div>
+    </main>
+
+    <script type="module" src="../js/pages/profile.js"></script>
+  </body>
 </html>

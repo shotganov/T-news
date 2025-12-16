@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCommentDto } from './dto/create-comment.dto';
 
@@ -6,9 +10,7 @@ import { CreateCommentDto } from './dto/create-comment.dto';
 export class CommentsService {
   constructor(private prisma: PrismaService) {}
 
-  // Получить все комментарии поста
   async getPostComments(postId: number) {
-    // Проверяем существует ли пост
     const post = await this.prisma.post.findUnique({
       where: { id: postId },
     });
@@ -33,7 +35,7 @@ export class CommentsService {
       },
     });
 
-    return comments.map(comment => ({
+    return comments.map((comment) => ({
       id: comment.id,
       postId: comment.postId,
       userId: comment.userId,
@@ -42,9 +44,7 @@ export class CommentsService {
     }));
   }
 
-  // Создать комментарий
   async createComment(postId: number, data: CreateCommentDto) {
-    // Проверяем существует ли пост
     const post = await this.prisma.post.findUnique({
       where: { id: postId },
     });
@@ -53,7 +53,6 @@ export class CommentsService {
       throw new NotFoundException('Post not found');
     }
 
-    // Проверяем существует ли пользователь
     const user = await this.prisma.user.findUnique({
       where: { id: data.userId },
     });
@@ -62,7 +61,6 @@ export class CommentsService {
       throw new NotFoundException('User not found');
     }
 
-    // Проверяем content
     if (!data.content || data.content.trim() === '') {
       throw new BadRequestException('Comment content is required');
     }
@@ -87,27 +85,25 @@ export class CommentsService {
     });
 
     return {
-      id: comment.id,
-      postId: comment.postId,
-      userId: comment.userId,
+      id: comment.id.toString(),
+      postId: comment.postId.toString(),
+      userId: comment.userId.toString(),
       content: comment.content,
-      user: comment.user,
+      user: {
+        id: comment.user.id.toString(),
+        username: comment.user.username,
+        avatar: comment.user.avatar,
+      },
     };
   }
 
-  // Удалить комментарий
-  async deleteComment(commentId: number, userId: number) {
+  async deleteComment(commentId: number) {
     const comment = await this.prisma.comment.findUnique({
       where: { id: commentId },
     });
 
     if (!comment) {
       throw new NotFoundException('Comment not found');
-    }
-
-    // Проверяем, что комментарий принадлежит пользователю
-    if (comment.userId !== userId) {
-      throw new ForbiddenException('You can only delete your own comments');
     }
 
     await this.prisma.comment.delete({
@@ -115,41 +111,5 @@ export class CommentsService {
     });
 
     return { message: 'Comment deleted successfully' };
-  }
-
-  // Получить комментарий по ID (опционально)
-  async getComment(commentId: number) {
-    const comment = await this.prisma.comment.findUnique({
-      where: { id: commentId },
-      include: {
-        user: {
-          select: {
-            id: true,
-            username: true,
-            avatar: true,
-          },
-        },
-        post: {
-          select: {
-            id: true,
-            content: true,
-            userId: true,
-          },
-        },
-      },
-    });
-
-    if (!comment) {
-      throw new NotFoundException('Comment not found');
-    }
-
-    return {
-      id: comment.id,
-      postId: comment.postId,
-      userId: comment.userId,
-      content: comment.content,
-      user: comment.user,
-      post: comment.post,
-    };
   }
 }

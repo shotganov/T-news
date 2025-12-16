@@ -1,6 +1,6 @@
 .header {
   width: 100%;
-  background-color: #F6F7F8;
+  background-color: #f6f7f8;
 }
 
 .header-container {
@@ -12,7 +12,7 @@
   padding: 14px 0;
   margin: 0 auto;
   max-width: 824px;
-  border-bottom: 1px solid #dddada; 
+  border-bottom: 1px solid #dddada;
 }
 
 .logo {
@@ -27,10 +27,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
 }
 
 .search-input {
-  background-color: #244A7F0F;
+  background-color: #244a7f0f;
   padding: 8px 14px;
   border-radius: 9px;
   width: 320px;
@@ -39,7 +40,13 @@
   line-height: 20px;
 }
 
-.links, .user-menu {
+.links,
+.user-menu {
+  display: none;
+}
+
+.links.active,
+.user-menu.active {
   display: flex;
   align-items: center;
   column-gap: 16px;
@@ -48,7 +55,8 @@
   line-height: 20px;
 }
 
-.links a, .logout-button {
+.links a,
+.logout-button {
   border: none;
   background: none;
   cursor: pointer;
@@ -59,7 +67,8 @@
   gap: 6px;
 }
 
-.register, .login{
+.register,
+.login {
   display: flex;
   column-gap: 8px;
 }

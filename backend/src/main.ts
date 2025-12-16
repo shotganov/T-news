@@ -5,23 +5,24 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  
-  // Настройка статических файлов из папки public
-  app.useStaticAssets(join(__dirname, '..', 'public'), {
-    prefix: '/public/', // URL префикс
+
+  const publicPath = join(process.cwd(), 'public');
+
+  app.useStaticAssets(publicPath, {
+    prefix: '/public/',
   });
-  
-  // Включаем CORS с настройками
+
   app.enableCors({
-    origin: ['http://127.0.0.1:5501', 'http://localhost:5501'], // Разрешаем фронтенд
+    origin: ['http://127.0.0.1:5501', 'http://localhost:5501'],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
     credentials: true,
   });
-  
+
   app.setGlobalPrefix('api');
-  
+
   await app.listen(3000);
   console.log('Server running on http://localhost:3000/api');
 }
+
 bootstrap();

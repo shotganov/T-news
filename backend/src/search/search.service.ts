@@ -25,21 +25,11 @@ export class SearchService {
 
   private async searchUsers(searchTerm: string) {
     const users = await this.prisma.user.findMany({
-      where: {
-        OR: [
-          {
-            username: {
-              contains: searchTerm,
-              mode: 'insensitive',
-            },
-          },
-          {
-            bio: {
-              contains: searchTerm,
-              mode: 'insensitive',
-            },
-          },
-        ],
+      where: { 
+        username: {
+          contains: searchTerm,
+          mode: 'insensitive',
+        }
       },
       select: {
         id: true,
@@ -58,22 +48,10 @@ export class SearchService {
   private async searchPosts(searchTerm: string) {
     const posts = await this.prisma.post.findMany({
       where: {
-        OR: [
-          {
-            content: {
-              contains: searchTerm,
-              mode: 'insensitive',
-            },
-          },
-          {
-            user: {
-              username: {
-                contains: searchTerm,
-                mode: 'insensitive',
-              },
-            },
-          },
-        ],
+        content: {
+          contains: searchTerm,
+          mode: 'insensitive',
+        },
       },
       include: {
         user: {
@@ -95,13 +73,13 @@ export class SearchService {
       },
     });
 
-    return posts.map(post => ({
+    return posts.map((post) => ({
       id: post.id,
       userId: post.userId,
       content: post.content,
       user: post.user,
-      likesCount: post._count.likes,
-      commentsCount: post._count.comments,
+      likes: post._count.likes,
+      comments: post._count.comments,
     }));
   }
 }

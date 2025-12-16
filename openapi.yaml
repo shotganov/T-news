@@ -134,20 +134,19 @@ paths:
           required: true
           schema:
             type: string
-      responses:
-        '201':
-          description: "Post liked"
-    delete:
-      summary: "Unlike a post"
-      parameters:
-        - name: postId
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '204':
-          description: "Post unliked"
+    responses:
+      '201':
+        description: "Post liked"
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DescriptionResponse'
+      '201':
+        description: "Post already liked"
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DescriptionResponse'
 
   /posts/{postId}/comments:
     get:
@@ -203,17 +202,29 @@ paths:
           description: "Comment deleted"
 
   /users/{userId}/follow:
-    post:
-      summary: "Follow a user"
-      parameters:
-        - name: userId
-          in: path
-          required: true
+  post:
+    summary: "Follow a user"
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
           schema:
-            type: string
-      responses:
-        '201':
-          description: "User followed"
+            type: object
+            required:
+              - followingId
+            properties:
+              followingId:
+                type: integer
+                description: "ID пользователя, на которого подписываемся"
+    responses:
+      '201':
+        description: "User followed"
     delete:
       summary: "Unfollow a user"
       parameters:
@@ -305,9 +316,7 @@ components:
     NewUser:
       type: object
       properties:
-        username:
-          type: string
-        password:
+        userId:
           type: string
     UpdateUser:
       type: object
@@ -330,12 +339,16 @@ components:
         likes:
           type: integer
         comments:
-          type: array
-          items:
-            $ref: '#/components/schemas/Comment'
+          type: integer
+        username:    
+          type: string
+        avatar:     
+          type: string
     NewPost:
       type: object
       properties:
+        userId:
+          type: string
         content:
           type: string
     Comment:
@@ -347,8 +360,19 @@ components:
           type: string
         content:
           type: string
+        username:    
+          type: string
+        avatar:     
+          type: string
     NewComment:
       type: object
       properties:
         content:
           type: string
+    DescriptionResponse:
+      type: object
+      properties:
+        description:
+          type: string
+      required:
+        - description

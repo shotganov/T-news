@@ -1,4 +1,7 @@
-import { Injectable, NotFoundException, ConflictException, ForbiddenException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreatePostDto } from './dto/create-post.dto';
 
@@ -6,9 +9,40 @@ import { CreatePostDto } from './dto/create-post.dto';
 export class PostsService {
   constructor(private prisma: PrismaService) {}
 
-  // Получить все посты пользователя
+  async getAllPosts() {
+    const posts = await this.prisma.post.findMany({
+      include: {
+        user: {
+          select: {
+            id: true,
+            username: true,
+            avatar: true,
+          },
+        },
+        _count: {
+          select: {
+            likes: true,
+            comments: true,
+          },
+        },
+      },
+      orderBy: {
+        id: 'desc',
+      },
+    });
+
+    return posts.map((post) => ({
+      id: post.id.toString(),
+      userId: post.userId.toString(),
+      content: post.content,
+      likes: post._count.likes,
+      comments: post._count.comments,
+      username: post.user.username,
+      avatar: post.user.avatar,
+    }));
+  }
+
   async getUserPosts(userId: number) {
-    // Проверяем существует ли пользователь
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
     });
@@ -39,19 +73,18 @@ export class PostsService {
       },
     });
 
-    return posts.map(post => ({
-      id: post.id,
-      userId: post.userId,
+    return posts.map((post) => ({
+      id: post.id.toString(),
+      userId: post.userId.toString(),
       content: post.content,
-      user: post.user,
-      likesCount: post._count.likes,
-      commentsCount: post._count.comments,
+      likes: post._count.likes,
+      comments: post._count.comments,
+      username: post.user.username,
+      avatar: post.user.avatar,
     }));
   }
 
-  // Создать пост
   async createPost(userId: number, data: CreatePostDto) {
-    // Проверяем существует ли пользователь
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
     });
@@ -68,7 +101,6 @@ export class PostsService {
       include: {
         user: {
           select: {
-            id: true,
             username: true,
             avatar: true,
           },
@@ -83,17 +115,51 @@ export class PostsService {
     });
 
     return {
-      id: post.id,
-      userId: post.userId,
+      id: post.id.toString(),
+      userId: post.userId.toString(),
       content: post.content,
-      user: post.user,
-      likesCount: post._count.likes,
-      commentsCount: post._count.comments,
+      likes: post._count.likes,
+      comments: post._count.comments,
+      username: post.user.username,
+      avatar: post.user.avatar,
     };
   }
 
-  // Удалить пост
-  async deletePost(postId: number, userId: number) {
+  async getPost(postId: number) {
+    const post = await this.prisma.post.findUnique({
+      where: { id: postId },
+      include: {
+        user: {
+          select: {
+            username: true,
+            avatar: true,
+          },
+        },
+        _count: {
+          select: {
+            likes: true,
+            comments: true,
+          },
+        },
+      },
+    });
+
+    if (!post) {
+      throw new NotFoundException('Post not found');
+    }
+
+    return {
+      id: post.id.toString(),
+      userId: post.userId.toString(),
+      content: post.content,
+      likes: post._count.likes,
+      comments: post._count.comments,
+      username: post.user.username,
+      avatar: post.user.avatar || '',
+    };
+  }
+
+  async deletePost(postId: number) {
     const post = await this.prisma.post.findUnique({
       where: { id: postId },
     });
@@ -102,21 +168,22 @@ export class PostsService {
       throw new NotFoundException('Post not found');
     }
 
-    // Проверяем, что пост принадлежит пользователю
-    if (post.userId !== userId) {
-      throw new ForbiddenException('You can only delete your own posts');
-    }
+    await this.prisma.comment.deleteMany({
+      where: { postId: postId },
+    });
+
+    await this.prisma.like.deleteMany({
+      where: { postId: postId },
+    });
 
     await this.prisma.post.delete({
       where: { id: postId },
     });
 
-    return { message: 'Post deleted successfully' };
+    return null;
   }
 
-  // Лайкнуть пост
   async likePost(postId: number, userId: number) {
-    // Проверяем существует ли пост
     const post = await this.prisma.post.findUnique({
       where: { id: postId },
     });
@@ -125,7 +192,6 @@ export class PostsService {
       throw new NotFoundException('Post not found');
     }
 
-    // Проверяем существует ли пользователь
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
     });
@@ -134,7 +200,6 @@ export class PostsService {
       throw new NotFoundException('User not found');
     }
 
-    // Проверяем, не лайкнул ли уже
     const existingLike = await this.prisma.like.findUnique({
       where: {
         postId_userId: {
@@ -145,10 +210,9 @@ export class PostsService {
     });
 
     if (existingLike) {
-      throw new ConflictException('Post already liked');
+      return { description: 'Post already liked' };
     }
 
-    // Создаем лайк
     await this.prisma.like.create({
       data: {
         postId,
@@ -156,12 +220,10 @@ export class PostsService {
       },
     });
 
-    return { message: 'Post liked successfully' };
+    return { description: 'Post liked' };
   }
 
-  // Убрать лайк с поста
   async unlikePost(postId: number, userId: number) {
-    // Проверяем существует ли лайк
     const like = await this.prisma.like.findUnique({
       where: {
         postId_userId: {
@@ -184,47 +246,10 @@ export class PostsService {
       },
     });
 
-    return { message: 'Post unliked successfully' };
+    return null;
   }
 
-  // Получить информацию о посте (опционально, может пригодиться)
-  async getPost(postId: number) {
-    const post = await this.prisma.post.findUnique({
-      where: { id: postId },
-      include: {
-        user: {
-          select: {
-            id: true,
-            username: true,
-            avatar: true,
-          },
-        },
-        _count: {
-          select: {
-            likes: true,
-            comments: true,
-          },
-        },
-      },
-    });
-
-    if (!post) {
-      throw new NotFoundException('Post not found');
-    }
-
-    return {
-      id: post.id,
-      userId: post.userId,
-      content: post.content,
-      user: post.user,
-      likesCount: post._count.likes,
-      commentsCount: post._count.comments,
-    };
-  }
-
-  // Получить ленту постов от пользователей, на которых подписан
   async getFeed(userId: number) {
-    // Проверяем существование пользователя
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
     });
@@ -233,20 +258,17 @@ export class PostsService {
       throw new NotFoundException('User not found');
     }
 
-    // Получаем ID пользователей, на которых подписан
     const follows = await this.prisma.follow.findMany({
       where: { followerId: userId },
       select: { followingId: true },
     });
 
-    const followingIds = follows.map(follow => follow.followingId);
+    const followingIds = follows.map((follow) => follow.followingId);
 
-    // Если пользователь ни на кого не подписан, возвращаем пустой массив
     if (followingIds.length === 0) {
       return [];
     }
 
-    // Получаем посты от пользователей, на которых подписан
     const posts = await this.prisma.post.findMany({
       where: {
         userId: {
@@ -256,7 +278,6 @@ export class PostsService {
       include: {
         user: {
           select: {
-            id: true,
             username: true,
             avatar: true,
           },
@@ -269,17 +290,18 @@ export class PostsService {
         },
       },
       orderBy: {
-        id: 'desc', // Сначала новые посты
+        id: 'desc',
       },
     });
 
-    return posts.map(post => ({
-      id: post.id,
-      userId: post.userId,
+    return posts.map((post) => ({
+      id: post.id.toString(),
+      userId: post.userId.toString(),
       content: post.content,
-      user: post.user,
-      likesCount: post._count.likes,
-      commentsCount: post._count.comments,
+      likes: post._count.likes,
+      comments: post._count.comments,
+      username: post.user.username,
+      avatar: post.user.avatar || '',
     }));
   }
 }

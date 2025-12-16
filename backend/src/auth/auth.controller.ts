@@ -9,8 +9,6 @@ export class AuthController {
   @Post()
   @HttpCode(HttpStatus.OK)
   login(@Body() loginDto: LoginDto) {
-    console.log(loginDto);
     return this.authService.login(loginDto);
   }
-
 }
